@@ -1,0 +1,42 @@
+# secrets — never commit
+.passcode
+secrets/
+*.key
+*.enc.json
+tunnel-creds.json
+tunnel.yml
+*.pem
+.env*
+# runtime
+data/
+backups/
+*.log
+*.pid
+__pycache__/
+*.pyc
+# backups and test output
+*.bak-*
+*.bak
+hardtest/*.tgz
+hardtest/results-*
+modeltest/results-*
+# screenshots and scripts that contain the passcode
+*.png
+*.jpg
+!static/*.png
+!static/*.jpg
+shot*.py
+ht_browser.py
+.DS_Store
+
+# local test output and live-shot helpers
+run/
+screenshots-app/
+screenshots-landing/
+screenshots-live/
+classic-shots/
+hardtest-shots/
+.live-cookie.json
+.chrome-live-shots/
+tests/ui-results-r*.json
+tests/welcome-results-r*.json

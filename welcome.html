@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>xhelm · draft demo page</title>
+<link rel="icon" href="/static/favicon-32.png"><link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<!--
+  HOW TO SWAP THE COPY: every word on this page comes from the JSON block with id="page-copy" below.
+  Edit the text there only; the layout reads it on load. Keys marked "src":"writer" are Social Writer's copy, word for word
+  (xHelm Social/drafts/2026-12-05-demo-page-copy.md). Keys marked "src":"swe-placeholder" are SWE placeholder text for Writer to replace.
+-->
+<script id="page-copy" type="application/json">
+{
+ "draft_banner": {"src":"swe-placeholder","text":"DRAFT page · demo only, not public · screenshots use sample data · pricing coming soon"},
+ "hero": {"src":"writer",
+   "headline":"Bots that do the office work. You make the calls.",
+   "subhead":"Built by a small commercial contractor for the paperwork side of the trades. Ask a question and Chief hands it to the right bot: bid questions go to your estimator, schedule questions go to your project manager. Nothing goes out until you press Send.",
+   "cta":"See the demo",
+   "cta_note":{"src":"swe-placeholder","text":"Opens the demo app with sample data. No signup."}},
+ "what_it_does": {"src":"writer","title":{"src":"swe-placeholder","text":"What it does"},
+   "text":"xHelm gives a small contractor a team of AI bots you run from one screen, the way you'd run a crew. Each bot has one job, like estimating, project management or permits. You chat with each one and see its tasks and schedules. A Chief bot sends work to the right bot. It can hire a new one too, but only after you approve it on a card. Your bots learn from your thumbs-up and thumbs-down, and you pick the AI model they run on, including a local one that works offline."},
+ "features": {"src":"writer","items":[
+   {"title":"Your bots, one chat each.","text":"Every bot has its own spot in the sidebar and its own chat. Pick one and talk to it like you would someone in your office. Each bot has one job, so you always know who's doing what.","img":"/static/shot-chat.jpg","alt":"Sidebar of bots grouped by job, and a chat with the Chief bot"},
+   {"title":"Tasks and routines in one place.","text":"See what each bot is working on right now and what it does on a schedule, like every morning. No digging through threads to find out where things stand.","img":"/static/shot-routines.jpg","alt":"A bot's routines with schedules, last run and On/Off switches"},
+   {"title":"Chief hires new bots, and you approve.","text":"Need help with something new? Chief, your lead bot, sets up the new bot and shows you an approval card first. You tap yes, and the new bot starts out as a sandboxed trial. Nothing gets added without your OK.","img":"/static/shot-hire.jpg","alt":"The approval card the Chief shows before a new bot is added"}]},
+ "safety": {"src":"writer","text":"Bots draft. You press Send.",
+   "images":[{"img":"/static/brand-safety-1.jpg","alt":"The bot drafts."},{"img":"/static/brand-safety-2.jpg","alt":"A person approves."},{"img":"/static/brand-safety-3.jpg","alt":"Nothing goes out without the owner's say-so."}]},
+ "more": {"src":"swe-placeholder","title":"Also in the demo","items":[
+   {"title":"Task list for every bot","text":"Queued, in progress, for review, done. Items waiting on you sit on top with an Approve button.","img":"/static/shot-tasks.jpg","alt":"A bot's task list grouped by status"},
+   {"title":"Thumbs up, thumbs down","text":"When the same miss keeps coming up, the Chief suggests a fix. Nothing changes until you approve it.","img":"/static/shot-learning.jpg","alt":"Learning screen with a suggested fix waiting for approval"},
+   {"title":"Pick the AI model","text":"Run on a local model on your own computer, or use your own key for a cloud model. Keys are stored encrypted.","img":"/static/shot-model.jpg","alt":"Model and keys settings"},
+   {"title":"One screen for the shop","text":"Sample numbers, open work by bot and by person, and what each bot did today.","img":"/static/shot-dashboard.jpg","alt":"Dashboard with sample numbers and bot workload"},
+   {"title":"Works on an iPad","text":"The bot list folds down and tasks slide in from the side.","img":"/static/shot-ipad-portrait.jpg","alt":"iPad view with the task drawer open"}]},
+ "consulting": {"src":"swe-placeholder","title":"Not sure where bots fit?",
+   "text":"Fill out our questionnaire. We'll read your answers and hand you a plan: which bots and tools to use, and the order to roll them out.",
+   "steps":["You answer a set of questions about how your office runs.","You send it back.","We read it and hand you a plan."],
+   "cta":"Get the questionnaire","cta_note":"Placeholder. Not available yet."},
+ "built_by": {"src":"writer","title":{"src":"swe-placeholder","text":"Built by a contractor"},
+   "lines":["I'm a small commercial plumbing and general contractor, still running my shop with 5 to 10 people.","I built these bots for my own office first. Now they give me about an hour back on every bid."]},
+ "pricing": {"src":"writer","title":"Pricing","badge":"DRAFT","line":"Pricing coming soon.","tiers":[]},
+ "footer": {"src":"swe-placeholder","text":"Draft page. Sample data only. No signup, payment or email capture on this page."}
+}
+</script>
+<style>
+:root{--void:#05080f;--void2:#08101c;--panel:#0c1624;--line:#1c2b40;--txt:#e6f1ff;--mute:#93a8c3;--cyan:#38e1ff;--copper:#ff8a3d;--steel:#9fb3c8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--void);color:var(--txt);font:16.5px/1.6 Inter,-apple-system,BlinkMacSystemFont,system-ui,Segoe UI,Roboto,sans-serif;
+ background-image:linear-gradient(#0f1d2e55 1px,transparent 1px),linear-gradient(90deg,#0f1d2e55 1px,transparent 1px);background-size:40px 40px}
+a{color:var(--cyan)}.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.draft{background:#2a1607;border-bottom:1px solid #8a4a1c;color:#ffd2b0;font-size:13px;text-align:center;padding:7px 12px}
+nav{position:sticky;top:0;z-index:10;background:#05080fe0;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:62px}
+.wm{font-weight:800;font-size:24px;letter-spacing:-.5px;text-decoration:none;color:var(--txt);text-transform:lowercase}.wm i{font-style:normal;color:var(--cyan);text-shadow:0 0 12px #38e1ff99}
+nav .links{display:flex;gap:20px;margin-left:auto;font-size:14.5px}nav .links a{color:#c3d3e8;text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:12px 22px;font-weight:800;text-decoration:none;border:1px solid var(--line);color:var(--txt);background:var(--panel);font-size:15.5px;font-family:inherit;cursor:pointer}
+.btn.pri{background:var(--cyan);border-color:var(--cyan);color:#04121a;box-shadow:0 0 24px #38e1ff44}.btn.ph{opacity:.8;cursor:not-allowed}
+.hero{position:relative;min-height:560px;display:flex;align-items:center;border-bottom:1px solid var(--line);
+ background:linear-gradient(90deg,var(--void) 0%,#05080fee 32%,#05080f66 60%,#05080f22 100%),url(/static/brand-hero.jpg) right center/cover no-repeat}
+.hero .t{max-width:600px;padding:56px 0}
+h1{font-size:52px;line-height:1.07;margin:0 0 18px;letter-spacing:-1px}
+.sub{font-size:19px;color:#c6d4e8;margin:0 0 28px}
+.note{font-size:13.5px;color:var(--mute);margin-top:12px}
+section{padding:72px 0}h2{font-size:34px;line-height:1.15;margin:0 0 14px;letter-spacing:-.4px}
+.lead{font-size:19px;color:#cfdcee;max-width:860px;margin:0}
+.feat{display:grid;grid-template-columns:1fr 1.2fr;gap:44px;align-items:center;margin-bottom:64px}.feat:nth-child(even){grid-template-columns:1.2fr 1fr}.feat:nth-child(even) .tx{order:2}
+.feat h3{font-size:26px;margin:0 0 10px;line-height:1.2}.feat p{color:#c6d4e8;margin:0}
+.pipe{height:3px;width:64px;border-radius:2px;background:linear-gradient(90deg,var(--copper),#c76a2e);margin-bottom:14px;box-shadow:0 0 10px #ff8a3d55}
+.frame{border-radius:14px;border:1px solid #24405e;overflow:hidden;background:#07101c;box-shadow:0 24px 60px #000b,0 0 0 1px #0c1a2a}.frame img{display:block;width:100%;height:auto}
+.safety{text-align:center;background:linear-gradient(180deg,transparent,#0a1726 50%,transparent)}
+.safety .big{font-size:46px;font-weight:900;letter-spacing:-1px;margin:0 0 30px}.safety .big b{color:var(--cyan);text-shadow:0 0 18px #38e1ff66}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.cards3 img{width:100%;border-radius:14px;border:1px solid #24405e;display:block}
+.more{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;margin-top:26px}
+.mc{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}.mc img{width:100%;display:block;border-bottom:1px solid var(--line);aspect-ratio:16/10;object-fit:cover;object-position:top left}
+.mc div{padding:16px 18px}.mc b{display:block;font-size:17px;margin-bottom:4px}.mc span{color:#b9c9de;font-size:15px}
+.consult{background:var(--panel);border:1px solid #24405e;border-left:4px solid var(--copper);border-radius:16px;padding:34px;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+.consult ol{margin:0;padding-left:22px;color:#cfdcee}.consult li{margin:6px 0}
+.quote{border-left:4px solid var(--steel);padding:6px 0 6px 24px;font-size:22px;line-height:1.5;color:#e6f1ff;max-width:860px}.quote p{margin:0 0 10px}
+.price{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}
+.tier{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px}.tier h4{margin:0;font-size:21px}.tier .amt{font-size:40px;font-weight:900;margin:8px 0 4px;letter-spacing:-1px}.tier .ln{color:#c6d4e8}
+.badge{display:inline-block;font-size:14px;font-weight:800;color:#ffd2b0;border:1px solid #8a4a1c;background:#2a1607;border-radius:999px;padding:2px 12px;vertical-align:middle;margin-left:8px}
+.fine{color:var(--mute);font-size:14px;margin-top:14px}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-size:13.5px}
+@media(max-width:960px){.feat,.feat:nth-child(even),.consult{grid-template-columns:1fr}.feat:nth-child(even) .tx{order:0}h1{font-size:40px}.cards3,.price{grid-template-columns:1fr}nav .links{display:none}
+ .hero{background:linear-gradient(180deg,#05080f33,var(--void) 62%),url(/static/brand-hero.jpg) center top/auto 300px no-repeat;align-items:flex-end;min-height:0}.hero .t{padding:230px 0 40px}}
+@media(max-width:560px){h1{font-size:33px}h2{font-size:27px}.safety .big{font-size:32px}nav .btn{padding:8px 12px;font-size:13.5px;margin-left:auto}.quote{font-size:18px}}
+</style></head><body>
+<div class="draft" data-c="draft_banner.text"></div>
+<nav><div class="wrap"><a class="wm" href="#top">x<i>helm</i></a>
+<div class="links"><a href="#what">What it does</a><a href="#features">Features</a><a href="#consult">Consulting</a><a href="#pricing">Pricing</a></div>
+<a class="btn pri" href="/" data-c="hero.cta"></a></div></nav>
+<header class="hero" id="top"><div class="wrap"><div class="t">
+<h1 data-c="hero.headline"></h1><p class="sub" data-c="hero.subhead"></p>
+<a class="btn pri" href="/" data-c="hero.cta"></a><div class="note" data-c="hero.cta_note.text"></div></div></div></header>
+<section id="what"><div class="wrap"><div class="pipe"></div><h2 data-c="what_it_does.title.text"></h2><p class="lead" data-c="what_it_does.text"></p></div></section>
+<section id="features" style="padding-top:20px"><div class="wrap" id="feats"></div></section>
+<section class="safety" id="safety"><div class="wrap"><p class="big" id="safetyline"></p><div class="cards3" id="safetyimgs"></div></div></section>
+<section id="more"><div class="wrap"><div class="pipe"></div><h2 data-c="more.title"></h2><div class="more" id="moreitems"></div></div></section>
+<section id="consult"><div class="wrap"><div class="consult"><div><div class="pipe"></div><h2 data-c="consulting.title"></h2><p class="lead" data-c="consulting.text"></p></div>
+<div><ol id="csteps"></ol><div style="margin-top:18px"><button class="btn ph" disabled data-c="consulting.cta"></button><div class="note" data-c="consulting.cta_note"></div></div></div></div></div></section>
+<section id="built"><div class="wrap"><div class="pipe"></div><h2 data-c="built_by.title.text"></h2><div class="quote" id="quote"></div></div></section>
+<section id="pricing"><div class="wrap"><h2><span data-c="pricing.title"></span><span class="badge" data-c="pricing.badge"></span></h2>
+<p class="lead" data-c="pricing.line"></p><div class="price" id="tiers"></div></div></section>
+<footer><div class="wrap" data-c="footer.text"></div></footer>
+<script>
+const C=JSON.parse(document.getElementById("page-copy").textContent);
+const get=k=>k.split(".").reduce((o,p)=>o==null?o:o[p],C);
+const el=(t,cls,txt)=>{const e=document.createElement(t);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+document.querySelectorAll("[data-c]").forEach(e=>{const v=get(e.dataset.c);if(typeof v==="string")e.textContent=v});
+const F=document.getElementById("feats");C.features.items.forEach(f=>{const r=el("div","feat"),t=el("div","tx");t.append(el("div","pipe"),el("h3",null,f.title),el("p",null,f.text));
+ const fr=el("div","frame"),im=el("img");im.src=f.img;im.alt=f.alt;fr.append(im);r.append(t,fr);F.append(r)});
+const sl=document.getElementById("safetyline"),parts=C.safety.text.split(". ");sl.append(el("span",null,parts[0]+". "),el("b",null,parts.slice(1).join(". ")));
+C.safety.images.forEach(i=>{const im=el("img");im.src=i.img;im.alt=i.alt;document.getElementById("safetyimgs").append(im)});
+C.more.items.forEach(m=>{const c=el("div","mc"),im=el("img"),d=el("div");im.src=m.img;im.alt=m.alt;d.append(el("b",null,m.title),el("span",null,m.text));c.append(im,d);document.getElementById("moreitems").append(c)});
+C.consulting.steps.forEach(s=>document.getElementById("csteps").append(el("li",null,s)));
+C.built_by.lines.forEach(l=>document.getElementById("quote").append(el("p",null,l)));
+C.pricing.tiers.forEach(t=>{const d=el("div","tier");d.append(el("h4",null,t.name),el("div","amt",t.price),el("div","ln",t.line));document.getElementById("tiers").append(d)});
+</script></body></html>

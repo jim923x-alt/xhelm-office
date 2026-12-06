@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>xHelm Office · Demo</title>
+<style>
+:root{--bg:#0b1220;--panel:#111a2c;--panel2:#162238;--line:#24324d;--txt:#e6edf7;--mute:#8fa1bf;--blue:#3b82f6;--amber:#f59e0b;--violet:#a78bfa;--cyan:#22d3ee}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;height:100vh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:#0d1526}
+.logo{font-weight:800;letter-spacing:.5px}.logo span{color:var(--cyan)}
+.badge{background:#3b2a07;color:#fcd34d;border:1px solid #a16207;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.grow{flex:1}.muted{color:var(--mute)}
+main{flex:1;display:grid;grid-template-columns:270px 1fr 360px;min-height:0}
+aside,section{min-height:0;overflow:auto}
+#left{border-right:1px solid var(--line);padding:12px}
+#right{border-left:1px solid var(--line);padding:12px;background:#0d1526}
+h3{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--mute);margin:14px 4px 8px}
+.bot{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;cursor:pointer;border:1px solid transparent;margin-bottom:6px}
+.bot:hover{background:var(--panel)}.bot.sel{background:var(--panel2);border-color:var(--blue)}
+.bot .nm{font-weight:700}.bot .rl{font-size:12px;color:var(--mute)}
+.st{font-size:11.5px;font-weight:700;margin-top:2px;display:flex;gap:5px;align-items:center}
+.st.on{color:#93c5fd}.st.typ{color:#fcd34d}.st.off{color:#94a3b8}
+.av{position:relative;width:52px;height:52px;flex:none}
+.av svg{width:52px;height:52px;overflow:visible}
+.ring{position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--blue);animation:pulse 2.2s ease-out infinite}
+.typing .ring{border-color:var(--amber);animation-duration:.9s}
+.off .ring{display:none}.off svg{filter:grayscale(1);opacity:.55}
+@keyframes pulse{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.25);opacity:0}}
+.breathe{animation:breathe 3.2s ease-in-out infinite;transform-origin:50% 60%}
+@keyframes breathe{50%{transform:scale(1.05) translateY(-1px)}}
+.blink{animation:blink 4s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.antenna{animation:ant 1.6s ease-in-out infinite;transform-origin:26px 12px;transform-box:view-box}
+@keyframes ant{50%{transform:rotate(12deg)}}
+.wrench{animation:spin 2.4s linear infinite;transform-origin:center;transform-box:fill-box}
+.typing .wrench{animation-duration:.7s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.clip{animation:bob 2s ease-in-out infinite;transform-box:fill-box}
+@keyframes bob{50%{transform:translateY(-2px) rotate(-6deg)}}
+.zz{animation:zz 2.5s ease-in-out infinite;font:700 9px system-ui;fill:#94a3b8}
+@keyframes zz{0%{opacity:0;transform:translateY(4px)}50%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
+.newbot{margin-top:8px;border:1px dashed var(--line);border-radius:12px;padding:10px;color:var(--mute);text-align:center}
+select.nav{width:100%;background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px}
+#mid{display:flex;flex-direction:column;min-height:0}
+.chathead{display:flex;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.chathead .av,.chathead .av svg{width:40px;height:40px}
+#thread{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:78%;padding:10px 13px;border-radius:14px;white-space:pre-wrap}
+.msg.bot{display:block;cursor:auto;margin-bottom:0;padding:10px 13px;gap:0;background:var(--panel2);border:1px solid var(--line);align-self:flex-start;border-top-left-radius:4px}
+.msg.bot:hover{background:var(--panel2)}
+.msg.you{background:#1d4ed8;align-self:flex-end;border-top-right-radius:4px}
+.msg .meta{font-size:11px;color:var(--mute);margin-top:4px}.msg.you .meta{color:#bfdbfe}
+.dots span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--amber);animation:dot 1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-5px);opacity:.4}}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 8px}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:12.5px;cursor:pointer;color:var(--txt)}
+.chip:hover{border-color:var(--blue)}
+form#send{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
+#inp{flex:1;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--txt);font-size:14px}
+#inp:disabled{opacity:.5}
+button.go{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:0 18px;font-weight:700;cursor:pointer}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+.card h4{margin:0 0 8px;font-size:13px}.big{font-size:22px;font-weight:800}
+.bar{height:12px;background:#1e293b;border-radius:6px;overflow:hidden;position:relative;margin:6px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.bar b{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff}
+.row{display:flex;justify-content:space-between;gap:8px;font-size:12.5px}
+.cf{display:flex;align-items:flex-end;gap:8px;height:90px;margin-top:6px}
+.cf>div{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;color:var(--mute)}
+.cf .pair{display:flex;align-items:flex-end;gap:2px;height:70px}
+.cf .in{width:9px;background:var(--blue);border-radius:2px}.cf .out{width:9px;background:repeating-linear-gradient(45deg,var(--amber),var(--amber) 3px,#b45309 3px,#b45309 6px);border-radius:2px}
+.legend{font-size:11.5px;color:var(--mute);display:flex;gap:12px;margin-top:6px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:4px}
+.tbar{display:grid;grid-template-columns:100px 1fr auto;gap:6px;align-items:center;font-size:12.5px;margin:4px 0}
+.tbar .t{height:10px;background:var(--violet);border-radius:5px}
+.tcount{background:none;border:1px solid var(--line);border-radius:7px;color:var(--txt);font:inherit;font-size:12px;padding:2px 7px;cursor:pointer;white-space:nowrap}
+.tcount b{text-decoration:underline;text-underline-offset:2px}.tcount:hover,.tcount.open{border-color:var(--blue);background:#172554}
+.tcount .vl{color:#93c5fd;margin-left:4px}
+.tpanel{background:#0b1220;border:1px solid var(--blue);border-radius:10px;padding:8px 10px;margin:4px 0 10px}
+.tpanel .hd{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:12.5px;margin-bottom:4px}
+.tpanel .x{background:none;border:1px solid var(--line);color:var(--txt);border-radius:6px;cursor:pointer;font-size:13px;line-height:1;padding:2px 7px}
+.titem{padding:6px 0;border-top:1px solid #1b2740;font-size:12px}.titem:first-of-type{border-top:0}
+.titem .tt{font-weight:700}.titem .td{color:var(--mute);margin:1px 0 2px}
+.titem .tm{display:flex;gap:10px;font-size:11.5px}.titem .due{color:#cbd5e1}
+.titem .ts{font-weight:700}.ts.s-open{color:#93c5fd}.ts.s-prog{color:#fcd34d}.ts.s-wait{color:#c4b5fd}.ts.s-late{color:#fdba74}
+.pin{font-size:10px;font-weight:800;letter-spacing:.8px;color:#0b1220;background:#67e8f9;border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:1px}
+.bot.chief{border-color:#155e75;background:#0e1a2e}.bot.chief.sel{border-color:var(--cyan)}
+.helm{animation:spin 14s linear infinite;transform-origin:26px 26px;transform-box:view-box}
+.typing .helm{animation-duration:3s}
+.sweep{animation:spin 2.6s linear infinite;transform-origin:26px 26px;transform-box:view-box}
+.blip{animation:blipk 2.6s ease-out infinite}@keyframes blipk{0%,40%{opacity:0}50%{opacity:1}100%{opacity:0}}
+.msg.route{align-self:center;background:none;border:1px dashed #155e75;color:#67e8f9;font-size:12.5px;padding:5px 12px;border-radius:999px}
+.msg .src{font-size:11px;font-weight:800;letter-spacing:.5px;margin-bottom:3px;text-transform:uppercase}
+.src.pam{color:#93c5fd}.src.est{color:#fcd34d}.src.swe{color:#67e8f9}
+.msg.bot.f-pam{border-left:3px solid #3b82f6}.msg.bot.f-est{border-left:3px solid #f59e0b}
+.fb{display:flex;gap:6px;margin-top:6px}.fb button{background:#0b1220;border:1px solid var(--line);color:var(--txt);border-radius:7px;font-size:11.5px;padding:2px 8px;cursor:pointer}
+.fb button.on{border-color:var(--cyan);background:#083344}.fb .rated{font-size:11px;color:var(--mute);align-self:center}
+.tabs{display:flex;gap:6px;margin-bottom:10px}.tabs button{flex:1;background:var(--panel);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:7px;cursor:pointer;font-weight:700;font-size:12.5px}
+.tabs button.on{border-color:var(--cyan);background:#083344}
+.sk{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin-bottom:8px;font-size:12px}
+.sk.proposed{border-color:#a78bfa;border-style:dashed}.sk .nm{font-weight:800;font-size:12.5px}.sk .row2{display:flex;flex-wrap:wrap;gap:8px;color:var(--mute);margin-top:3px}
+.tag{border:1px solid var(--line);border-radius:5px;padding:0 5px;font-size:11px;font-weight:700}
+.tag.sim{color:#fdba74;border-color:#9a3412}.tag.live{color:#93c5fd}.tag.prop{color:#c4b5fd;border-color:#6d28d9}.tag.rej{color:#94a3b8}
+.sk .kw{color:#94a3b8;margin-top:3px}.sk pre{white-space:pre-wrap;font-size:11px;background:#0b1220;border-radius:6px;padding:6px;margin:4px 0;color:#cbd5e1}
+.act{display:flex;gap:6px;margin-top:6px}.act button{border:0;border-radius:7px;padding:4px 10px;font-weight:700;cursor:pointer;font-size:12px}
+.act .ok{background:#2563eb;color:#fff}.act .no{background:#334155;color:#fff}
+.les{border-top:1px solid #1b2740;padding:6px 0;font-size:12px}.les .q{font-weight:700}.les .m{color:var(--mute);font-size:11.5px}
+.mp label{display:block;font-size:12px;color:var(--mute);margin:8px 0 3px}
+.mp select,.mp input{width:100%;background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:7px;font:inherit;font-size:13px}
+.mp .btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.mp .btns button,.mp .sb{background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:6px 10px;cursor:pointer;font-weight:700;font-size:12px}
+.mp .btns button.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.mp .msgok,.mp .msgbad{font-size:12.5px;margin-top:8px;padding:7px 9px;border-radius:8px;border:1px solid var(--line)}
+.mp .msgok{border-color:#1d4ed8;background:#0b2447}.mp .msgbad{border-color:#b45309;background:#2a1a05;color:#fde68a}
+.mp .trow{display:grid;grid-template-columns:1fr 110px;gap:6px;align-items:center;font-size:12.5px;margin:6px 0}
+.mp .trow .u{grid-column:1/3;font-size:11.5px;color:var(--mute);margin-top:-4px}
+.mp .cat{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12.5px;margin:5px 0}
+.mp .pbar{height:10px;background:#1e293b;border-radius:5px;overflow:hidden;margin:6px 0}.mp .pbar i{display:block;height:100%;background:var(--cyan)}
+.msg.llmx{border-style:dashed}
+.bigbtn{width:100%;background:#155e75;border:0;color:#fff;font-weight:800;border-radius:8px;padding:8px;cursor:pointer;margin:6px 0}
+.dl{font-size:12px;border-top:1px solid #1b2740;padding:5px 0}.dl:first-of-type{border-top:0}
+.feed{list-style:none;margin:0;padding:0}.feed li{padding:6px 0;border-bottom:1px solid #1b2740;font-size:12.5px}
+.feed .who{font-weight:700;color:#93c5fd}.feed .when{color:var(--mute);font-size:11px}
+.foot{font-size:11px;color:var(--mute);padding:4px 16px 8px}
+@media(max-width:1000px){main{grid-template-columns:84px 1fr}#right{display:none}.bot .txt{display:none}#left h3,.newbot,select.nav{display:none}}
+</style></head><body>
+<header><div class="logo">x<span>Helm</span> Office</div><span class="badge">DEMO DATA</span><span class="muted" id="co"></span><div class="grow"></div><span class="muted" id="eng"></span></header>
+<main>
+<aside id="left"><h3>Bots</h3><div id="bots"></div><div class="newbot">＋ Create new bot (coming soon)</div>
+<h3>Menu</h3><select class="nav"><option>Today</option><option>Time</option><option>Receipts</option><option>Projects</option><option>Invoices</option><option>Team</option></select></aside>
+<section id="mid"><div class="chathead" id="chead"></div><div id="thread"></div><div class="chips" id="chips"></div>
+<form id="send"><input id="inp" autocomplete="off" placeholder="Message the bot…"><button class="go">Send</button></form>
+<div class="foot" id="foot">Demo: Pam and Estimator replies are scripted over fictional demo data. SWE code / deploy / prod-monitoring actions are demo / simulated, not executed. No real customer data.</div></section>
+<aside id="right">
+<div class="tabs" id="tabs"><button data-t="dash">Dashboard</button><button data-t="skills">Skills</button><button data-t="lessons">Lessons</button><button data-t="model">Model</button></div>
+<div id="tab-skills"></div><div id="tab-lessons"></div><div id="tab-model" class="mp"></div>
+<div id="tab-dash">
+<div class="card"><h4>Delegated by SWE <span class="muted" style="font-weight:400">· chief handoffs</span></h4><div id="deleg"></div></div>
+<div class="card"><h4>Revenue vs target · <span id="mon"></span></h4><div class="big" id="rev"></div><div class="bar"><i id="revbar"></i><b id="revtgt"></b></div><div class="row muted"><span id="revpct"></span><span id="ytd"></span></div></div>
+<div class="card"><h4>Cash flow · last 6 months</h4><div class="row"><span class="muted">Cash on hand</span><b id="coh"></b></div><div class="cf" id="cf"></div>
+<div class="legend"><span><i class="sw" style="background:var(--blue)"></i>Money in (solid)</span><span><i class="sw" style="background:repeating-linear-gradient(45deg,#f59e0b,#f59e0b 3px,#b45309 3px,#b45309 6px)"></i>Money out (striped)</span></div></div>
+<div class="card"><h4>Open tasks by owner</h4><div id="tasks"></div></div>
+<div class="card"><h4>Bot activity <span class="muted" style="font-weight:400">· live</span></h4><ul class="feed" id="feed"></ul></div>
+</div>
+</aside></main>
+<script>
+const ICONS={
+swe:`<svg viewBox="0 0 52 52"><defs><linearGradient id="sw" x1="0" x2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity="0"/><stop offset="1" stop-color="#22d3ee" stop-opacity=".55"/></linearGradient></defs>
+<circle cx="26" cy="26" r="24" fill="#082f49" stroke="#0e7490" stroke-width="1"/>
+<g class="sweep"><path d="M26 26 L26 3 A23 23 0 0 1 45 13 Z" fill="url(#sw)"/></g>
+<circle class="blip" cx="39" cy="15" r="1.8" fill="#a5f3fc"/>
+<g class="helm" fill="none" stroke="#fbbf24" stroke-linecap="round"><circle cx="26" cy="26" r="15" stroke-width="2.6"/>
+<path d="M26 7v38M7 26h38M12.6 12.6l26.8 26.8M39.4 12.6 12.6 39.4" stroke-width="2"/>
+<g fill="#fbbf24" stroke="none"><circle cx="26" cy="7" r="2.4"/><circle cx="26" cy="45" r="2.4"/><circle cx="7" cy="26" r="2.4"/><circle cx="45" cy="26" r="2.4"/><circle cx="12.6" cy="12.6" r="2.1"/><circle cx="39.4" cy="39.4" r="2.1"/><circle cx="39.4" cy="12.6" r="2.1"/><circle cx="12.6" cy="39.4" r="2.1"/></g></g>
+<g class="breathe"><rect x="17.5" y="18" width="17" height="15" rx="5" fill="#0f172a" stroke="#67e8f9" stroke-width="1.6"/>
+<path d="M17 18.5 h18 l-2.5-4.5 h-13 z" fill="#1e293b" stroke="#67e8f9" stroke-width="1.2"/><circle cx="26" cy="15.8" r="1.3" fill="#fbbf24"/>
+<rect class="blink" x="20.5" y="22.5" width="4" height="4" rx="1.2" fill="#a5f3fc"/><rect class="blink" x="27.5" y="22.5" width="4" height="4" rx="1.2" fill="#a5f3fc"/>
+<path d="M23 29.5 h6" stroke="#67e8f9" stroke-width="1.5" stroke-linecap="round"/></g></svg>`,
+pam:`<svg viewBox="0 0 52 52"><g class="breathe"><line class="antenna" x1="26" y1="12" x2="26" y2="4" stroke="#22d3ee" stroke-width="2"/><circle class="antenna" cx="26" cy="4" r="3" fill="#22d3ee"/>
+<rect x="9" y="12" width="34" height="28" rx="10" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2"/>
+<rect x="14" y="18" width="24" height="13" rx="6" fill="#0b1220"/>
+<ellipse class="blink" cx="21" cy="24.5" rx="3" ry="3.4" fill="#67e8f9"/><ellipse class="blink" cx="31" cy="24.5" rx="3" ry="3.4" fill="#67e8f9"/>
+<path d="M21 34 q5 3 10 0" stroke="#93c5fd" stroke-width="2" fill="none" stroke-linecap="round"/>
+<g class="clip"><rect x="36" y="30" width="12" height="15" rx="2" fill="#f8fafc" stroke="#94a3b8"/><rect x="39" y="28" width="6" height="4" rx="1" fill="#64748b"/>
+<line x1="38.5" y1="35" x2="45.5" y2="35" stroke="#3b82f6" stroke-width="1.4"/><line x1="38.5" y1="38" x2="45.5" y2="38" stroke="#3b82f6" stroke-width="1.4"/><line x1="38.5" y1="41" x2="43" y2="41" stroke="#3b82f6" stroke-width="1.4"/></g></g></svg>`,
+est:`<svg viewBox="0 0 52 52"><g class="breathe">
+<rect x="11" y="21" width="30" height="21" rx="8" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+<rect x="15" y="25" width="22" height="9" rx="4.5" fill="#0b1220"/>
+<rect class="blink" x="18" y="27" width="5" height="5" rx="1.5" fill="#fde68a"/><rect class="blink" x="29" y="27" width="5" height="5" rx="1.5" fill="#fde68a"/>
+<path d="M22 37 q4 2 8 0" stroke="#e2e8f0" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<rect x="11" y="39" width="30" height="4" rx="1" fill="#92400e"/><rect x="24" y="39" width="4" height="4" rx=".8" fill="none" stroke="#fbbf24" stroke-width="1"/>
+<rect x="13" y="40" width="5" height="6" rx="1" fill="#78350f" stroke="#b45309" stroke-width=".8"/><rect x="33" y="40" width="5" height="6" rx="1" fill="#78350f" stroke="#b45309" stroke-width=".8"/>
+<rect x="14" y="38" width="1.2" height="3" fill="#cbd5e1"/><rect x="16.2" y="37.6" width="1.2" height="3.4" fill="#f87171"/>
+<path d="M11.5 21 C11.5 8.5 40.5 8.5 40.5 21 Z" fill="#facc15" stroke="#a16207" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M23.5 21 V11.3 Q26 9.6 28.5 11.3 V21 Z" fill="#eab308" stroke="#a16207" stroke-width="1"/>
+<path d="M16.5 20.5 C16.5 15 19 12.6 21.5 12" stroke="#fef08a" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".8"/>
+<rect x="6.5" y="19.8" width="39" height="3.4" rx="1.7" fill="#facc15" stroke="#a16207" stroke-width="1.2"/>
+<path d="M18 22.8 Q26 26.6 34 22.8 Z" fill="#eab308" stroke="#a16207" stroke-width="1"/>
+<circle cx="33.5" cy="16" r="2.4" fill="#1d4ed8" stroke="#fff" stroke-width=".8"/></g>
+<g class="wrench"><rect x="40.5" y="35" width="3.2" height="15" rx="1.4" fill="#dc2626" stroke="#7f1d1d" stroke-width=".7"/>
+<path d="M38.5 30 h7.5 v3.4 h-4.6 v2.4 h-2.9 z" fill="#94a3b8" stroke="#334155" stroke-width=".7"/>
+<path d="M39.2 36.2 h5 v2.2 h-5 z" fill="#94a3b8" stroke="#334155" stroke-width=".7"/>
+<rect x="40.2" y="38.6" width="3.8" height="1.6" fill="#64748b"/></g></svg>`,
+chief:`<svg viewBox="0 0 52 52"><rect x="10" y="14" width="32" height="28" rx="8" fill="#334155" stroke="#64748b" stroke-width="2"/>
+<path d="M14 14 l4-7 l8 5 l8-5 l4 7z" fill="#a78bfa"/><path d="M17 27 h6 M29 27 h6" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M21 35 h10" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/><text class="zz" x="40" y="12">z</text><text class="zz" x="45" y="7" style="animation-delay:.8s">z</text></svg>`};
+const CHIPS={swe:["Status report","What's at risk and which bids are due?","Price 12,000 at 18% markup","Fix the login bug","Order more paper towels"],pam:["Job board","What's at risk?","What's due this week?","Status of Clinic Addition","Budget totals"],
+est:["Open bids","Win rate","Fitness Center Fitness","Takeoff progress","Price 12,000 at 18% markup"],chief:[]};
+let S=null,sel="swe",busy={},tab="dash";
+const TASKLIST={
+"Pam (bot)":[
+["Confirm fixture delivery","Call supplier to lock Thursday delivery window for Office Refit.","Nov 26","In progress"],
+["Book rough-in inspection","Schedule city inspection for Clinic Addition rough-in.","Nov 30","Open"],
+["Final walk prep","Build punch list checklist and invite owner to Retail Shell final walk.","Nov 28","In progress"],
+["Kickoff agenda","Draft agenda and send invite for Cafe Remodel kickoff meeting.","Dec 1","Open"],
+["Chase change order","Follow up with the owner on the pending owner change order.","Nov 24","Overdue"],
+["Budget check","Compare spent vs budget on all active jobs and flag anything over 5%.","Nov 27","Open"],
+["Weekly client update","Send Friday status email to all active clients.","Nov 28","Waiting on info"]],
+"Estimator (bot)":[
+["Finish Fitness Center takeoff","Complete remaining 30% of takeoff for Fitness Center.","Nov 25","In progress"],
+["Vendor quotes","Request material quotes for Daycare Addition.","Nov 27","Open"],
+["Start Coffee Bar takeoff","Count fixtures and run lengths on Coffee Bar plans.","Nov 30","Open"],
+["Review Library invite","Read Library Annex bid docs and decide bid / no-bid.","Dec 2","Open"],
+["Vet Clinic follow-up","Ask GC A for bid results on Vet Clinic.","Nov 24","Overdue"]],
+"Alex (office)":[
+["Send invoices","Send November progress invoices for P-101 and P-102.","Nov 26","In progress"],
+["Insurance certificate","Get updated COI to Owner B.","Nov 27","Open"],
+["Approve timesheets","Review and approve last week's crew timesheets.","Nov 24","Overdue"],
+["Vendor bill","Enter supplier bill and match to purchase order.","Nov 29","Open"]],
+"Jordan (field)":[
+["Rough-in, Clinic Addition","Finish rough-in on Clinic Addition Clinic level 2.","Nov 29","In progress"],
+["Punch items","Close 6 open punch items at Retail Shell.","Nov 27","In progress"],
+["Site photos","Upload progress photos for Office Refit","Nov 25","Open"],
+["Tool return","Return rented equipment to the yard.","Nov 26","Open"],
+["Safety talk","Hold weekly toolbox safety talk with crew.","Nov 25","Open"],
+["Material count","Count leftover material at Office Refit","Nov 28","Waiting on info"]],
+"Sam (field)":[
+["Service call","Handle service call at Owner A.","Nov 24","In progress"],
+["Van restock","Restock van from the shop inventory.","Nov 26","Open"],
+["Log hours","Log hours for last Friday's work.","Nov 24","Overdue"]]};
+let openOwner=null;
+function stCls(s){return s==="Overdue"?"s-late":s==="In progress"?"s-prog":s.startsWith("Waiting")?"s-wait":"s-open"}
+function toggleOwner(o){openOwner=openOwner===o?null:o;renderRight()}
+
+const $=id=>document.getElementById(id);const money=n=>"$"+Math.round(n).toLocaleString();
+const ago=t=>{const s=Date.now()/1000-t;return s<60?"just now":s<3600?Math.floor(s/60)+"m ago":Math.floor(s/3600)+"h ago"};
+function stateOf(b){return b.state==="offline"?"off":busy[b.id]?"typ":"on"}
+function stLabel(b){const s=stateOf(b);return s==="off"?'<span class="st off">◌ Offline · paused</span>':s==="typ"?(b.chief?'<span class="st typ">✎ Routing…</span>':'<span class="st typ">✎ Typing…</span>'):(b.chief?'<span class="st on">● Online · orchestrating</span>':'<span class="st on">● Online · active</span>')}
+function avatar(b){const s=stateOf(b);return `<div class="av ${s==="off"?"off":s==="typ"?"typing":""}"><div class="ring"></div>${ICONS[b.id]||`<svg viewBox="0 0 52 52"><text x="26" y="35" font-size="26" text-anchor="middle">${esc(b.icon||"🤖")}</text></svg>`}</div>`}
+function renderBots(){$("bots").innerHTML=S.bots.map(b=>`<div class="bot ${b.id===sel?"sel":""} ${b.chief?"chief":""}" data-id="${b.id}">${avatar(b)}<div class="txt"><div class="nm">${b.name}${b.chief?'<span class="pin">CHIEF</span>':""}</div><div class="rl">${b.role}</div>${stLabel(b)}</div></div>`).join("");
+document.querySelectorAll(".bot").forEach(e=>e.onclick=()=>{sel=e.dataset.id;renderAll()})}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderChat(){const b=S.bots.find(x=>x.id===sel);
+$("chead").innerHTML=`${avatar(b)}<div><div style="font-weight:800">${b.name} <span class="muted" style="font-weight:400">· ${b.role}</span></div><div class="muted" style="font-size:12.5px">${b.blurb}</div>${stLabel(b)}</div>`;
+const NM={swe:"SWE",pam:"Pam",est:"Estimator"};const m=S.chats[sel]||[];
+$("thread").innerHTML=m.map(x=>{if(x.kind==="route")return `<div class="msg route">⇢ ${esc(x.text)}</div>`;
+const f=x.from||sel,src=(sel==="swe"&&x.who==="bot")?`<div class="src ${f}">${NM[f]||f}${f!=="swe"?" · via SWE":""}</div>`:"";
+const fb=(x.who==="bot"&&x.lesson)?`<div class="fb"><button class="${x.vote==="up"?"on":""}" data-l="${x.lesson}" data-v="up">👍 Helpful</button><button class="${x.vote==="down"?"on":""}" data-l="${x.lesson}" data-v="down">👎 Not helpful</button>${x.vote?`<span class="rated">Rated: ${x.vote==="up"?"Helpful":"Not helpful"}</span>`:""}</div>`:"";
+return `<div class="msg ${x.who}${x.kind==="llm"?" llmx":""} f-${x.who==="bot"?f:""}">${src}${esc(x.text)}${fb}<div class="meta">${x.who==="you"?"You":(NM[f]||b.name)} · ${ago(x.t)}</div></div>`}).join("")+(busy[sel]?`<div class="msg bot"><span class="dots"><span></span><span></span><span></span></span> <span class="muted">${sel==="swe"?"SWE is classifying and routing…":b.name+" is typing…"}</span></div>`:"");
+document.querySelectorAll(".fb button").forEach(e=>e.onclick=()=>vote(e.dataset.l,e.dataset.v));
+$("thread").scrollTop=1e9;$("chips").innerHTML=(CHIPS[sel]||[]).map(c=>`<button class="chip">${c}</button>`).join("");
+document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>send(c.textContent));
+$("inp").disabled=b.state==="offline";$("inp").placeholder=b.state==="offline"?"Chief is paused in this demo":"Message "+b.name+"…"}
+function renderRight(){const k=S.kpis,r=k.revenue,pct=r.actual/r.target;$("mon").textContent=r.month;
+$("rev").innerHTML=`${money(r.actual)} <span class="muted" style="font-size:13px;font-weight:400">of ${money(r.target)} target</span>`;
+$("revbar").style.width=Math.min(100,pct*100)+"%";$("revtgt").style.left="calc(100% - 2px)";$("revpct").textContent=Math.round(pct*100)+"% of monthly target";
+$("ytd").textContent="YTD "+money(r.ytd)+" / "+money(r.ytd_target);$("coh").textContent=money(k.cash_on_hand);
+const mx=Math.max(...k.cash.map(c=>Math.max(c.in,c.out)));
+$("cf").innerHTML=k.cash.map(c=>`<div title="${c.m}: in ${money(c.in)}, out ${money(c.out)}, net ${money(c.in-c.out)}"><div class="pair"><div class="in" style="height:${c.in/mx*68}px"></div><div class="out" style="height:${c.out/mx*68}px"></div></div>${c.m}<br>${c.in-c.out>=0?"+":"−"}${Math.abs(Math.round((c.in-c.out)/1000))}k</div>`).join("");
+const tm=Math.max(...S.tasks.map(t=>t.open));$("tasks").innerHTML=S.tasks.map((t,i)=>{const L=TASKLIST[t.owner]||[],op=openOwner===t.owner;
+return `<div class="tbar"><span>${t.owner}</span><div class="t" style="width:${t.open/tm*100}%"></div><button class="tcount ${op?"open":""}" data-i="${i}" aria-expanded="${op}" title="View ${t.owner} tasks"><b>${t.open}</b><span class="vl">${op?"Hide ▴":"View tasks ▾"}</span></button></div>`+
+(op?`<div class="tpanel"><div class="hd"><span>${t.owner}: ${L.length} open tasks</span><button class="x" aria-label="Close">× Close</button></div>${L.map(x=>`<div class="titem"><div class="tt">${esc(x[0])}</div><div class="td">${esc(x[1])}</div><div class="tm"><span class="due">Due ${x[2]}</span><span class="ts ${stCls(x[3])}">Status: ${x[3]}</span></div></div>`).join("")}</div>`:"")}).join("");
+document.querySelectorAll(".tcount").forEach(b=>b.onclick=()=>toggleOwner(S.tasks[+b.dataset.i].owner));
+document.querySelectorAll(".tpanel .x").forEach(b=>b.onclick=()=>toggleOwner(openOwner));
+$("feed").innerHTML=S.feed.map(f=>`<li><span class="who">${f.bot}</span> ${esc(f.text)} <span class="when">· ${ago(f.t)}</span></li>`).join("")}
+function renderTabs(){document.querySelectorAll("#tabs button").forEach(e=>{e.classList.toggle("on",e.dataset.t===tab);e.onclick=()=>{tab=e.dataset.t;if(tab==="model")loadModel();renderTabs()}});
+["dash","skills","lessons","model"].forEach(t=>$("tab-"+t).style.display=t===tab?"":"none");if(tab==="model"&&!M)loadModel();const C=S.chief;
+$("deleg").innerHTML=C.delegations.length?C.delegations.map(d=>`<div class="dl"><b>${d.to}</b> ← “${esc(d.query)}” <span class="muted">· ${d.auto==="answered"?"Answered":"Unanswered"} · ${ago(d.t)}</span></div>`).join(""):'<div class="muted" style="font-size:12px">Nothing routed yet. Ask SWE something.</div>';
+const tg=s=>s.status==="proposed"?'<span class="tag prop">Proposed · needs approval</span>':s.status==="rejected"?'<span class="tag rej">Rejected</span>':s.status==="approved"?'<span class="tag rej">Approved · merged</span>':s.mode==="simulated"?'<span class="tag sim">Demo / simulated</span>':'<span class="tag live">Active</span>';
+$("tab-skills").innerHTML=`<div class="muted" style="font-size:12px;margin-bottom:6px">Skill registry (data/skills/registry.json). SWE reads it to route. Changes only happen after a human approves a proposal.</div>`+
+C.skills.map(s=>`<div class="sk ${s.status}"><div class="nm">${esc(s.name)}</div><div class="row2"><span>Owner: ${s.owner}</span><span>v${s.version}</span>${tg(s)}<span>OK ${s.success} · Fail ${s.fail}</span></div><div>${esc(s.description)}</div>${s.keywords.length?`<div class="kw">Keywords: ${s.keywords.map(esc).join(", ")}</div>`:""}${s.evidence?`<div class="kw">Evidence: ${s.evidence.map(e=>"“"+esc(e)+"”").join(", ")}</div>`:""}<div class="kw">Updated ${s.updated}</div>${s.history.map(h=>`<details><summary class="kw">v${h.version} change: ${esc(h.reason)}</summary><pre>${esc(h.diff)}</pre></details>`).join("")}${s.status==="proposed"?`<div class="act"><button class="ok" data-p="${s.id}" data-a="1">Approve</button><button class="no" data-p="${s.id}" data-a="0">Reject</button></div>`:""}</div>`).join("");
+document.querySelectorAll(".act button").forEach(e=>e.onclick=()=>decide(e.dataset.p,e.dataset.a==="1"));
+$("tab-lessons").innerHTML=`<div class="card"><h4>Learning loop</h4><div style="font-size:12.5px">${esc(C.summary)}</div>${C.llm_summary?`<div style="font-size:12.5px;margin-top:6px">${esc(C.llm_summary)}</div>`:""}<button class="bigbtn" id="rev">Review lessons now</button><div class="muted" style="font-size:11.5px">Auto-review every 5 outcomes. Summaries: ${esc(C.engine)}. Saved to data/lessons.jsonl and data/secondbrain/lessons.md.</div></div>`+
+`<div class="card"><h4>Recent outcomes</h4>${C.lessons.map(l=>`<div class="les"><div class="q">“${esc(l.query)}”</div><div class="m">→ ${l.routed_to==="none"?"No skill matched":l.routed_to} · ${l.auto==="answered"?"Answered":"Unanswered"}${l.feedback?` · Rated ${l.feedback==="up"?"Helpful":"Not helpful"}`:""} · ${l.at}</div></div>`).join("")||'<div class="muted">No outcomes yet.</div>'}</div>`;
+$("rev").onclick=async()=>{$("rev").textContent="Reviewing…";await fetch("/api/review",{method:"POST",body:"{}"});await load();tab="lessons";renderTabs()}}
+async function vote(id,v){await fetch("/api/feedback",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id,vote:v})});load()}
+async function decide(id,ok){await fetch("/api/skill",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id,approve:ok})});load()}
+
+// ---------- Model settings ----------
+let M=null,MSG=null,MSEL=null,PT=null;
+async function api(path,body){try{const r=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body||{})});
+if(r.status===401){location.reload();return{error:"Signed out"}}return await r.json()}catch(e){return{error:"Couldn't reach the demo server."}}}
+async function loadModel(){try{const r=await fetch("/api/models");if(r.status===401){location.reload();return}M=await r.json()}catch(e){M=M||null}
+if(M&&MSEL===null)MSEL=M.selected;renderModel();if(M&&M.pull&&M.pull.state==="running"&&!PT)PT=setInterval(pollPull,1000)}
+async function pollPull(){await loadModel();if(!M||M.pull.state!=="running"){clearInterval(PT);PT=null}}
+function say(ok,t){MSG={ok,t};renderModel()}
+function renderModel(){const el=$("tab-model");if(!el)return;if(!M){el.innerHTML='<div class="muted">Loading model settings…</div>';return}
+const a=document.activeElement;if(a&&el.contains(a)&&a.tagName==="INPUT"&&a.type==="password"&&a.value)return;
+const P=M.providers.find(p=>p.id===MSEL)||M.providers[0];const cur=M.providers.find(p=>p.id===M.selected);
+const msg=MSG?`<div class="${MSG.ok?"msgok":"msgbad"}">${MSG.ok?"✔":"⚠"} ${esc(MSG.t)}</div>`:"";
+const keyBox=P.needs_key?`<label>API key for ${esc(P.label)} <span class="muted">(${esc(P.key_hint)})</span></label>
+<input id="mkey" type="password" autocomplete="off" spellcheck="false" placeholder="${P.has_key?"Saved key ••••"+esc(P.key_last4||""):"Paste key here"}">
+<div class="muted" style="font-size:11.5px;margin-top:3px">${P.has_key?"Key saved, encrypted. Only the last 4 characters are ever shown.":"No key saved yet."} Stored encrypted on this computer, never sent back to the browser.</div>`:
+`<div class="muted" style="font-size:12px;margin-top:6px">Runs on this computer with Ollama. No key and no internet needed. ${M.local.ready?"Ready: "+esc(M.local.model):"Not ready: "+(M.local.running?esc(M.local.model)+" isn't installed. Download one below.":"Ollama isn't running.")}</div>`;
+const last=P.last?`<div class="muted" style="font-size:11.5px;margin-top:4px">Last call: ${P.last.ok?"worked":"failed: "+esc(P.last.msg)}</div>`:"";
+const tasks=M.tasks.map(t=>`<div class="trow"><span>${esc(t.label)}${t.offline?' <span class="tag live">offline OK</span>':' <span class="tag sim">online</span>'}</span>
+<select data-task="${t.id}">${[["local","Local model"],["main","Main provider"],["off","Scripted only"]].map(([v,l])=>`<option value="${v}" ${t.engine===v?"selected":""}>${l}</option>`).join("")}</select><div class="u">Uses now: ${esc(t.uses)}</div></div>`).join("");
+const pl=M.pull,run=pl.state==="running";
+const cat=M.catalog.map(c=>`<div class="cat"><span>${esc(c.label)} · ${c.gb} GB</span>${c.installed?(M.local.model===c.name?'<b>In use</b>':`<button class="sb" data-use="${esc(c.name)}">Use</button>`):`<button class="sb" data-pull="${esc(c.name)}" ${run?"disabled":""}>Download</button>`}</div>`).join("");
+const inst=M.local.installed.filter(n=>!M.catalog.some(c=>c.name===n||c.name+":latest"===n)).map(n=>`<div class="cat"><span>${esc(n)}</span>${M.local.model===n?'<b>In use</b>':`<button class="sb" data-use="${esc(n)}">Use</button>`}</div>`).join("");
+const prog=pl.state!=="idle"&&pl.model?`<div style="font-size:12.5px;margin-top:6px">${esc(pl.model)}: ${esc(pl.state==="running"?(pl.status||"working")+" "+pl.pct+"%":pl.state==="done"?pl.status:pl.state==="cancelled"?pl.status:"Failed: "+(pl.error||""))}</div>${run?`<div class="pbar"><i style="width:${pl.pct}%"></i></div><button class="sb" id="mcancel">Cancel download</button>`:""}`:"";
+const tl=(M.tasklog||[]).slice(0,6).map(x=>`<div class="muted" style="font-size:11.5px">${esc(x.at)} · ${esc(x.task)} → ${esc(x.engine)} · ${x.ok?"worked":"fell back"}: ${esc(x.note)}</div>`).join("")||'<div class="muted" style="font-size:11.5px">No model tasks yet.</div>';
+$("tab-model").innerHTML=`<div class="card"><h4>Main model</h4><div style="font-size:12.5px">In use now: <b>${esc(cur.label)}</b> · ${esc(cur.model)}${M.test_mode?' <span class="tag sim">TEST MODE: cloud calls go to a local mock</span>':""}</div>
+<label>Provider</label><select id="mprov">${M.providers.map(p=>`<option value="${p.id}" ${p.id===P.id?"selected":""}>${esc(p.label)}${p.needs_key?(p.has_key?" · key saved":" · needs key"):""}</option>`).join("")}</select>
+<label>Model name</label><input id="mmodel" maxlength="80" value="${esc(P.model)}" placeholder="${esc(P.default_model)}">${keyBox}
+<div class="btns">${P.needs_key?'<button id="msavekey">Save key</button>':""}${P.has_key?'<button id="mclear">Remove key</button>':""}<button id="mtest">Test connection</button><button class="pri" id="muse">Use this provider</button></div>${last}${msg}
+<div class="muted" style="font-size:11.5px;margin-top:8px">Keyword rules always run first. If a model call fails, the Chief falls back to scripted rules. Cloud providers bill your own account per use.</div></div>
+<div class="card"><h4>Which tasks use which model</h4><div class="muted" style="font-size:11.5px">Tasks marked offline OK don't need the internet; keep them on the local model to save cost and keep data on this computer.</div>${tasks}</div>
+<div class="card"><h4>Local models (Ollama)</h4><div class="muted" style="font-size:11.5px">This computer: ${M.machine.ram_gb} GB memory · ${M.machine.disk_free_gb} GB disk free (keeps ${M.machine.reserve_gb} GB spare).</div>${cat}${inst}${prog}</div>
+<div class="card"><h4>Recent model tasks</h4>${tl}<div class="muted" style="font-size:11px;margin-top:6px">Encryption: ${esc(M.crypto)}</div></div>`;
+$("mprov").onchange=e=>{MSEL=e.target.value;MSG=null;renderModel()};
+const mv=()=>$("mmodel").value.trim();
+if($("msavekey"))$("msavekey").onclick=async()=>{const k=$("mkey").value;const r=await api("/api/models/key",{provider:P.id,key:k});$("mkey").value="";if(r.error)return say(false,r.error);M=Object.assign(M,r);say(true,"Key saved (encrypted). Click Test connection to check it.")};
+if($("mclear"))$("mclear").onclick=async()=>{if(!confirm("Remove the saved key for "+P.label+"?"))return;const r=await api("/api/models/key",{provider:P.id,clear:true});if(r.error)return say(false,r.error);M=Object.assign(M,r);say(true,"Key removed.")};
+$("mtest").onclick=async()=>{const k=$("mkey")&&$("mkey").value;if(k){const r=await api("/api/models/key",{provider:P.id,key:k});$("mkey").value="";if(r.error)return say(false,r.error);M=Object.assign(M,r)}
+$("mtest").textContent="Testing…";const r=await api("/api/models/test",{provider:P.id});await loadModel();say(!!r.ok,r.message||r.error)};
+$("muse").onclick=async()=>{const k=$("mkey")&&$("mkey").value;if(k){const r=await api("/api/models/key",{provider:P.id,key:k});$("mkey").value="";if(r.error)return say(false,r.error)}
+const r=await api("/api/models/select",{provider:P.id,model:mv()||P.default_model});if(r.error)return say(false,r.error);M=Object.assign(M,r);
+say(true,"Now using "+P.label+" · "+(mv()||P.default_model)+(P.needs_key&&!r.providers.find(p=>p.id===P.id).has_key?". No key saved yet, so model tasks fall back to scripted rules until you add one.":"."));load()};
+document.querySelectorAll("#tab-model select[data-task]").forEach(s=>s.onchange=async()=>{const r=await api("/api/models/task",{task:s.dataset.task,engine:s.value});if(r.error)return say(false,r.error);M=Object.assign(M,r);say(true,"Task setting saved.");load()});
+document.querySelectorAll("#tab-model [data-pull]").forEach(b=>b.onclick=async()=>{const n=b.dataset.pull;let r=await api("/api/models/pull",{model:n});
+if(r.needs_confirm){if(!confirm("Download "+n+"?\n\n"+r.message))return;r=await api("/api/models/pull",{model:n,confirm:true})}
+say(!!r.ok,r.message||r.error);if(r.ok&&!PT)PT=setInterval(pollPull,1000)});
+document.querySelectorAll("#tab-model [data-use]").forEach(b=>b.onclick=async()=>{const r=await api("/api/models/local",{model:b.dataset.use});if(r.error)return say(false,r.error);M=Object.assign(M,r);say(true,"Local model set to "+b.dataset.use+".");load()});
+if($("mcancel"))$("mcancel").onclick=async()=>{const r=await api("/api/models/pull/cancel",{});say(!!r.ok,r.message||r.error)}}
+function renderAll(){renderBots();renderChat();renderRight();renderTabs()}
+async function load(){const r=await fetch("/api/state");if(r.status===401){location.reload();return}S=await r.json();
+$("co").textContent=S.company;$("eng").textContent="Pam & Estimator: scripted · SWE routing: "+S.chief.engine;renderAll()}
+async function send(text){text=(text||"").trim();if(!text||busy[sel])return;const bot=sel;S.chats[bot].push({who:"you",text,t:Date.now()/1000});busy[bot]=true;renderAll();$("inp").value="";
+await new Promise(r=>setTimeout(r,700+Math.random()*700));
+try{const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({bot,text})});await r.json()}catch(e){}
+busy[bot]=false;await load()}
+$("send").onsubmit=e=>{e.preventDefault();send($("inp").value)};
+load();setInterval(()=>{if(!Object.values(busy).some(Boolean))load()},15000);
+</script></body></html>
